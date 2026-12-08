@@ -685,7 +685,7 @@
     "70000": {
       "identifier": "integration_operation_failed",
       "title": "Integration operation failed",
-      "summary": "An integration could not complete an operation against its configured target."
+      "summary": "An integration could not deliver a message to an AMQP target, such as an Ably Queue, because the broker did not accept it. This usually means no queue matched the routing key, or the broker was temporarily refusing new messages."
     },
     "70001": {
       "identifier": "integration_invocation_failed",
@@ -705,7 +705,7 @@
     "70004": {
       "identifier": "integration_refused_to_process_a_message",
       "title": "Integration refused to process a message",
-      "summary": "An integration reached its configured target, but the target did not accept the message because its contents were invalid or unsupported for that target type."
+      "summary": "An integration did not send a message to its target because the message contents were not valid for that target type. This applies to Amazon SQS FIFO queues, which do not accept an empty message or certain characters."
     },
     "70005": {
       "identifier": "amqp_message_delivery_timed_out",
