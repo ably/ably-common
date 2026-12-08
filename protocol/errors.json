@@ -610,17 +610,17 @@
     "50004": {
       "identifier": "server_temporarily_busy",
       "title": "Server temporarily busy",
-      "summary": "The request was rejected because the server handling it could not accept it at that moment. The condition is transient."
+      "summary": "The request was refused because the Ably server handling it had reached its capacity limit for that kind of operation, such as opening connections or publishing messages. The condition is transient."
     },
     "50005": {
       "identifier": "service_temporarily_unavailable",
       "title": "Service temporarily unavailable",
-      "summary": "The request could not be served because the service was temporarily in a locked-down state, during which requests are not accepted. The condition is temporary and expected to clear."
+      "summary": "The request was refused because Ably had temporarily stopped accepting that kind of operation, such as token requests, history retrieval, or push device registration changes, to protect the platform. The condition is temporary."
     },
     "50006": {
       "identifier": "connection_superseded_by_a_newer_connection",
       "title": "Connection superseded by a newer connection",
-      "summary": "The connection's state was taken over by a more recent connection, typically a reconnection or resume. This only arises on a deprecated Ably protocol version; upgrade to a recent Ably SDK release to avoid it."
+      "summary": "A connection could not be resumed because its state had already been taken over by a more recent attempt to resume it. This only arises for older SDKs that use version 1 of the Ably protocol."
     },
     "50007": {
       "identifier": "connection_key_unavailable",
