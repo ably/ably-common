@@ -50,7 +50,7 @@
     "40007": {
       "identifier": "invalid_connection_serial",
       "title": "Invalid connection serial",
-      "summary": "An older Ably SDK attempted to resume a connection using an invalid connection serial."
+      "summary": "An older Ably SDK could not resume its connection because the connection serial it supplied was later than any Ably had recorded for that connection. A fresh connection is established in its place."
     },
     "40008": {
       "identifier": "invalid_content_length",
@@ -105,7 +105,7 @@
     "40018": {
       "identifier": "delta_decoding_failed",
       "title": "Message delta could not be applied",
-      "summary": "On a channel using delta compression, the Ably SDK could not apply a message's delta against the preceding message, for example because that message was missed or arrived out of order. The SDK recovers automatically by reattaching the channel to receive a full message."
+      "summary": "On a channel using delta compression, the Ably SDK could not apply a message's delta, usually because the preceding message it was based on had been missed. The SDK recovers automatically by reattaching the channel to receive a full message."
     },
     "40019": {
       "identifier": "missing_plugin",
@@ -130,7 +130,7 @@
     "40023": {
       "identifier": "operation_requires_a_newer_sdk_version",
       "title": "Operation requires a newer SDK version",
-      "summary": "The requested operation is not supported by the Ably SDK version in use, because it relies on a capability available only in a more recent version."
+      "summary": "The requested operation is not supported by the Ably SDK version in use. Features such as LiveObjects, message annotations, and message updates and deletes require an SDK that uses a more recent version of the Ably protocol."
     },
     "40024": {
       "identifier": "incompatible_site_for_history",
@@ -465,7 +465,7 @@
     "40500": {
       "identifier": "method_not_allowed",
       "title": "HTTP method not allowed",
-      "summary": "The request used an HTTP method that the endpoint does not support."
+      "summary": "The request used an HTTP method that the endpoint does not support, so it was rejected without being processed."
     },
     "40900": {
       "identifier": "conflict",
