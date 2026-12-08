@@ -235,7 +235,7 @@
     "40113": {
       "identifier": "account_blocked",
       "title": "Account blocked",
-      "summary": "The request was rejected because the Ably account it belongs to is blocked."
+      "summary": "The request was rejected because the Ably account it belongs to is blocked. While an account is blocked, its applications cannot connect or carry traffic."
     },
     "40114": {
       "identifier": "account_channel_limit_exceeded",
@@ -264,8 +264,8 @@
     },
     "40126": {
       "identifier": "application_channel_rule_limit_exceeded",
-      "title": "Application channel rule limit exceeded",
-      "summary": "A channel rule could not be created because the application had reached the maximum number of channel rules permitted by its limits."
+      "title": "Application rule limit exceeded",
+      "summary": "A rule could not be created because the application had reached the maximum number of rules permitted by its limits."
     },
     "40127": {
       "identifier": "application_api_key_limit_exceeded",
