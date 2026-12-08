@@ -860,7 +860,7 @@
     "80005": {
       "identifier": "connection_no_longer_available",
       "title": "Connection no longer available",
-      "summary": "A request referenced an existing connection, but the server no longer held its state, typically because the connection had been idle and was released after a period without activity. The client is signaled to reconnect and continue on a fresh connection."
+      "summary": "A request on a connection using HTTP long polling could not be served because the server holding the connection was no longer available. The client is signaled to reconnect, which re-establishes the connection."
     },
     "80006": {
       "identifier": "connection_messages_expired",
@@ -885,7 +885,7 @@
     "80010": {
       "identifier": "invalid_operation_on_the_connection",
       "title": "Invalid operation on the connection",
-      "summary": "An operation was attempted on a connection that was not in a valid state to carry it, such as one that had already been closed or replaced."
+      "summary": "An operation could not be sent or queued because of the connection's current state, for example publishing before the connection was established while message queueing was disabled."
     },
     "80011": {
       "identifier": "connection_incompatible_auth_params",
@@ -900,7 +900,7 @@
     "80013": {
       "identifier": "protocol_error",
       "title": "Protocol error",
-      "summary": "A message exchanged over the connection did not conform to the Ably protocol. The connection received something it could not interpret as a valid protocol message."
+      "summary": "A message could not be processed according to the Ably protocol, either because one received over the connection could not be interpreted or because one could not be encoded to send."
     },
     "80014": {
       "identifier": "connection_timed_out",
@@ -960,12 +960,12 @@
     "80030": {
       "identifier": "client_restriction_not_satisfied",
       "title": "Connection failed due to a client restriction",
-      "summary": "The connection was refused because a restriction placed on the client was not met. Restrictions can limit which clients are allowed to connect based on conditions set for the application."
+      "summary": "The connection or request was refused because it did not satisfy a restriction on the API key it used, which limits the key to particular browser origins or source IP addresses."
     },
     "90000": {
       "identifier": "channel_operation_failed",
       "title": "Channel operation failed",
-      "summary": "A channel operation, such as attaching, detaching, or publishing, could not be completed."
+      "summary": "A channel operation, such as attaching, detaching, or publishing, could not be completed. This general code is used when no more specific reason for the failure is available."
     },
     "90001": {
       "identifier": "channel_operation_failed_invalid_channel_state",
@@ -975,7 +975,7 @@
     "90002": {
       "identifier": "channel_history_could_not_be_retrieved",
       "title": "Channel history could not be retrieved",
-      "summary": "A request for a channel's message history could not be completed, because the position it asked to read from could not be resolved, because either the query was incomplete or the point requested is no longer retained."
+      "summary": "A request for a channel's message history could not be completed because the position it asked to read from could not be resolved, either because the query was incomplete or because that history is no longer retained."
     },
     "90003": {
       "identifier": "channel_continuity_not_guaranteed",
@@ -1010,7 +1010,7 @@
     "90009": {
       "identifier": "subscribe_mode_not_enabled",
       "title": "Subscribe operation failed as subscribe mode not enabled",
-      "summary": "Messages could not be delivered to a subscriber because the channel had not requested the subscribe mode in its channel options. Messages are only delivered to clients that request that mode, so the listener never fires."
+      "summary": "A message listener was added to a channel attached without the subscribe mode, so Ably does not deliver messages to it. The mode is absent if the channel did not request it or lacks the capability for it."
     },
     "90010": {
       "identifier": "too_many_channels",
@@ -1070,7 +1070,7 @@
     "91008": {
       "identifier": "presence_subscribe_mode_not_enabled",
       "title": "Presence operation failed as presence_subscribe mode not enabled",
-      "summary": "The presence members of a channel could not be retrieved because the channel had not requested the presence_subscribe mode in its channel options. Presence state is only delivered to clients that request that mode."
+      "summary": "Presence members were requested on a channel attached without the presence_subscribe mode, so Ably has not delivered any to the client. The mode is absent if the channel did not request it or lacks the capability for it."
     },
     "91100": {
       "identifier": "presence_member_left_as_their_connection_closed",
@@ -1125,7 +1125,7 @@
     "93001": {
       "identifier": "annotation_subscribe_mode_not_enabled",
       "title": "Annotation listener without annotation_subscribe mode",
-      "summary": "An annotation listener was added to a channel that had not requested the annotation_subscribe mode in its channel options. Annotations are only delivered to clients that explicitly request them, so the listener will not receive anything."
+      "summary": "An annotation listener was added to a channel attached without the annotation_subscribe mode, so Ably does not deliver individual annotations to it. The mode is not included by default and also requires the capability for it."
     },
     "93002": {
       "identifier": "message_updates_not_enabled",
