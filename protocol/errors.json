@@ -50,7 +50,7 @@
     "40007": {
       "identifier": "invalid_connection_serial",
       "title": "Invalid connection serial",
-      "summary": "An older Ably SDK attempted to resume a connection using an invalid connection serial."
+      "summary": "An older Ably SDK could not resume its connection because the connection serial it supplied was later than any Ably had recorded for that connection. A fresh connection is established in its place."
     },
     "40008": {
       "identifier": "invalid_content_length",
@@ -105,7 +105,7 @@
     "40018": {
       "identifier": "delta_decoding_failed",
       "title": "Message delta could not be applied",
-      "summary": "On a channel using delta compression, the Ably SDK could not apply a message's delta against the preceding message, for example because that message was missed or arrived out of order. The SDK recovers automatically by reattaching the channel to receive a full message."
+      "summary": "On a channel using delta compression, the Ably SDK could not apply a message's delta, usually because the preceding message it was based on had been missed. The SDK recovers automatically by reattaching the channel to receive a full message."
     },
     "40019": {
       "identifier": "missing_plugin",
@@ -130,7 +130,7 @@
     "40023": {
       "identifier": "operation_requires_a_newer_sdk_version",
       "title": "Operation requires a newer SDK version",
-      "summary": "The requested operation is not supported by the Ably SDK version in use, because it relies on a capability available only in a more recent version."
+      "summary": "The requested operation is not supported by the Ably SDK version in use. Features such as LiveObjects, message annotations, and message updates and deletes require an SDK that uses a more recent version of the Ably protocol."
     },
     "40024": {
       "identifier": "incompatible_site_for_history",
@@ -235,7 +235,7 @@
     "40113": {
       "identifier": "account_blocked",
       "title": "Account blocked",
-      "summary": "The request was rejected because the Ably account it belongs to is blocked."
+      "summary": "The request was rejected because the Ably account it belongs to is blocked. While an account is blocked, its applications cannot connect or carry traffic."
     },
     "40114": {
       "identifier": "account_channel_limit_exceeded",
@@ -264,8 +264,8 @@
     },
     "40126": {
       "identifier": "application_channel_rule_limit_exceeded",
-      "title": "Application channel rule limit exceeded",
-      "summary": "A channel rule could not be created because the application had reached the maximum number of channel rules permitted by its limits."
+      "title": "Application rule limit exceeded",
+      "summary": "A rule could not be created because the application had reached the maximum number of rules permitted by its limits."
     },
     "40127": {
       "identifier": "application_api_key_limit_exceeded",
@@ -355,7 +355,7 @@
     "40163": {
       "identifier": "tls_connection_required",
       "title": "Operation requires a TLS connection",
-      "summary": "The channel the operation targets has a channel rule that requires TLS connections, and the connection or request that performed it did not use TLS."
+      "summary": "The channel the operation targets has the 'TLS only' rule enabled, which requires TLS connections, and the connection or request that performed it did not use TLS."
     },
     "40164": {
       "identifier": "token_revocation_not_enabled_for_api_key",
@@ -410,7 +410,7 @@
     "40182": {
       "identifier": "apns_token_authentication_required_for_push_to_start",
       "title": "APNs token authentication required for push-to-start Live Activities notification",
-      "summary": "A live-activity push-to-start notification was not sent because push-to-start requires the app's APNs credentials to use token-based authentication, but the app is not configured that way."
+      "summary": "A Live Activity push-to-start notification was not sent because push-to-start requires the app's APNs credentials to use token-based authentication, but the app is configured with a certificate."
     },
     "40183": {
       "identifier": "fcm_service_account_required_for_topics",
@@ -465,7 +465,7 @@
     "40500": {
       "identifier": "method_not_allowed",
       "title": "HTTP method not allowed",
-      "summary": "The request used an HTTP method that the endpoint does not support."
+      "summary": "The request used an HTTP method that the endpoint does not support, so it was rejected without being processed."
     },
     "40900": {
       "identifier": "conflict",
@@ -480,7 +480,7 @@
     "41001": {
       "identifier": "push_device_registration_expired",
       "title": "Push device registration expired",
-      "summary": "The push notification could not be delivered because the target device's registration is no longer valid. Registrations expire over time, and the device must register again before it can receive notifications."
+      "summary": "The push notification could not be delivered because the provider reported that the device's push token or subscription is no longer valid. This usually happens when the app is uninstalled or the browser's push subscription expires or is removed."
     },
     "42200": {
       "identifier": "unprocessable_content",
@@ -505,7 +505,7 @@
     "42213": {
       "identifier": "content_rejected_by_moderation",
       "title": "Message rejected by moderation",
-      "summary": "A message was rejected by a content-moderation check configured on the channel. The moderation check inspected the content and flagged it as not permitted."
+      "summary": "A chat message was not published because a before-publish moderation check judged its content not permitted. The check is either a moderation provider integrated with Ably or a custom moderation endpoint."
     },
     "42910": {
       "identifier": "rate_limit_exceeded_generic",
@@ -610,17 +610,17 @@
     "50004": {
       "identifier": "server_temporarily_busy",
       "title": "Server temporarily busy",
-      "summary": "The request was rejected because the server handling it could not accept it at that moment. The condition is transient."
+      "summary": "The request was refused because the Ably server handling it had reached its capacity limit for that kind of operation, such as opening connections or publishing messages. The condition is transient."
     },
     "50005": {
       "identifier": "service_temporarily_unavailable",
       "title": "Service temporarily unavailable",
-      "summary": "The request could not be served because the service was temporarily in a locked-down state, during which requests are not accepted. The condition is temporary and expected to clear."
+      "summary": "The request was refused because Ably had temporarily stopped accepting that kind of operation, such as token requests, history retrieval, or push device registration changes, to protect the platform. The condition is temporary."
     },
     "50006": {
       "identifier": "connection_superseded_by_a_newer_connection",
       "title": "Connection superseded by a newer connection",
-      "summary": "The connection's state was taken over by a more recent connection, typically a reconnection or resume. This only arises on a deprecated Ably protocol version; upgrade to a recent Ably SDK release to avoid it."
+      "summary": "A connection could not be resumed because its state had already been taken over by a more recent attempt to resume it. This only arises for older SDKs that use version 1 of the Ably protocol."
     },
     "50007": {
       "identifier": "connection_key_unavailable",
@@ -660,7 +660,7 @@
     "50320": {
       "identifier": "traffic_temporarily_redirected",
       "title": "Traffic temporarily redirected",
-      "summary": "Ably's Active Traffic Management temporarily redirected traffic away from its normal path, and the request was affected while that redirection was in place. The condition is temporary."
+      "summary": "Ably's active traffic management temporarily redirected traffic away from its normal path, and the request was affected while that redirection was in place. The condition is temporary."
     },
     "50330": {
       "identifier": "request_reached_the_wrong_cluster",
@@ -685,7 +685,7 @@
     "70000": {
       "identifier": "integration_operation_failed",
       "title": "Integration operation failed",
-      "summary": "An integration could not complete an operation against its configured target."
+      "summary": "An integration could not deliver a message to an AMQP target, such as an Ably Queue, because the broker did not accept it. This usually means no queue matched the routing key, or the broker was temporarily refusing new messages."
     },
     "70001": {
       "identifier": "integration_invocation_failed",
@@ -705,17 +705,17 @@
     "70004": {
       "identifier": "integration_refused_to_process_a_message",
       "title": "Integration refused to process a message",
-      "summary": "An integration reached its configured target, but the target did not accept the message because its contents were invalid or unsupported for that target type."
+      "summary": "An integration did not send a message to its target because the message contents were not valid for that target type. This applies to Amazon SQS FIFO queues, which do not accept an empty message or certain characters."
     },
     "70005": {
       "identifier": "amqp_message_delivery_timed_out",
-      "title": "AMQP message delivery timed out",
-      "summary": "A message could not be delivered to an Ably message queue integration because the delivery did not complete within the allowed time. This usually points to the queue being unavailable or slow to accept the message."
+      "title": "Push notification could not be queued in time",
+      "summary": "A push notification published directly or through the batch push API was not accepted because Ably could not queue it for delivery within the time allowed. This usually reflects a transient server-side delay."
     },
     "70006": {
       "identifier": "amqp_message_queue_busy",
-      "title": "AMQP message queue busy",
-      "summary": "A message could not be delivered to an Ably message queue integration because the message queue was too busy to accept it. This is usually transient and eases as load falls."
+      "title": "Push notification queue busy",
+      "summary": "A push notification published directly or through the batch push API was not accepted because the internal queue Ably uses for push delivery was too busy to take it in time. This is usually transient and eases as load falls."
     },
     "71000": {
       "identifier": "exchange_error",
@@ -860,7 +860,7 @@
     "80005": {
       "identifier": "connection_no_longer_available",
       "title": "Connection no longer available",
-      "summary": "A request referenced an existing connection, but the server no longer held its state, typically because the connection had been idle and was released after a period without activity. The client is signaled to reconnect and continue on a fresh connection."
+      "summary": "A request on a connection using HTTP long polling could not be served because the server holding the connection was no longer available. The client is signaled to reconnect, which re-establishes the connection."
     },
     "80006": {
       "identifier": "connection_messages_expired",
@@ -885,7 +885,7 @@
     "80010": {
       "identifier": "invalid_operation_on_the_connection",
       "title": "Invalid operation on the connection",
-      "summary": "An operation was attempted on a connection that was not in a valid state to carry it, such as one that had already been closed or replaced."
+      "summary": "An operation could not be sent or queued because of the connection's current state, for example publishing before the connection was established while message queueing was disabled."
     },
     "80011": {
       "identifier": "connection_incompatible_auth_params",
@@ -900,7 +900,7 @@
     "80013": {
       "identifier": "protocol_error",
       "title": "Protocol error",
-      "summary": "A message exchanged over the connection did not conform to the Ably protocol. The connection received something it could not interpret as a valid protocol message."
+      "summary": "A message could not be processed according to the Ably protocol, either because one received over the connection could not be interpreted or because one could not be encoded to send."
     },
     "80014": {
       "identifier": "connection_timed_out",
@@ -960,12 +960,12 @@
     "80030": {
       "identifier": "client_restriction_not_satisfied",
       "title": "Connection failed due to a client restriction",
-      "summary": "The connection was refused because a restriction placed on the client was not met. Restrictions can limit which clients are allowed to connect based on conditions set for the application."
+      "summary": "The connection or request was refused because it did not satisfy a restriction on the API key it used, which limits the key to particular browser origins or source IP addresses."
     },
     "90000": {
       "identifier": "channel_operation_failed",
       "title": "Channel operation failed",
-      "summary": "A channel operation, such as attaching, detaching, or publishing, could not be completed."
+      "summary": "A channel operation, such as attaching, detaching, or publishing, could not be completed. This general code is used when no more specific reason for the failure is available."
     },
     "90001": {
       "identifier": "channel_operation_failed_invalid_channel_state",
@@ -975,7 +975,7 @@
     "90002": {
       "identifier": "channel_history_could_not_be_retrieved",
       "title": "Channel history could not be retrieved",
-      "summary": "A request for a channel's message history could not be completed, because the position it asked to read from could not be resolved, because either the query was incomplete or the point requested is no longer retained."
+      "summary": "A request for a channel's message history could not be completed because the position it asked to read from could not be resolved, either because the query was incomplete or because that history is no longer retained."
     },
     "90003": {
       "identifier": "channel_continuity_not_guaranteed",
@@ -1010,7 +1010,7 @@
     "90009": {
       "identifier": "subscribe_mode_not_enabled",
       "title": "Subscribe operation failed as subscribe mode not enabled",
-      "summary": "Messages could not be delivered to a subscriber because the channel had not requested the subscribe mode in its channel options. Messages are only delivered to clients that request that mode, so the listener never fires."
+      "summary": "A message listener was added to a channel attached without the subscribe mode, so Ably does not deliver messages to it. The mode is absent if the channel did not request it or lacks the capability for it."
     },
     "90010": {
       "identifier": "too_many_channels",
@@ -1070,7 +1070,7 @@
     "91008": {
       "identifier": "presence_subscribe_mode_not_enabled",
       "title": "Presence operation failed as presence_subscribe mode not enabled",
-      "summary": "The presence members of a channel could not be retrieved because the channel had not requested the presence_subscribe mode in its channel options. Presence state is only delivered to clients that request that mode."
+      "summary": "Presence members were requested on a channel attached without the presence_subscribe mode, so Ably has not delivered any to the client. The mode is absent if the channel did not request it or lacks the capability for it."
     },
     "91100": {
       "identifier": "presence_member_left_as_their_connection_closed",
@@ -1125,7 +1125,7 @@
     "93001": {
       "identifier": "annotation_subscribe_mode_not_enabled",
       "title": "Annotation listener without annotation_subscribe mode",
-      "summary": "An annotation listener was added to a channel that had not requested the annotation_subscribe mode in its channel options. Annotations are only delivered to clients that explicitly request them, so the listener will not receive anything."
+      "summary": "An annotation listener was added to a channel attached without the annotation_subscribe mode, so Ably does not deliver individual annotations to it. The mode is not included by default and also requires the capability for it."
     },
     "93002": {
       "identifier": "message_updates_not_enabled",
@@ -1160,57 +1160,57 @@
     "102000": {
       "identifier": "invalid_chat_room_name",
       "title": "Invalid chat room name",
-      "summary": "A Chat room could not be used because the name supplied for it was not valid."
+      "summary": "A request to a Chat room was rejected because the room name was empty or not in a valid form, such as one starting with a reserved character."
     },
     "102001": {
       "identifier": "room_attach_failed_for_messages",
       "title": "Room attach failed for messages",
-      "summary": "Attaching a Chat room failed because its messages feature could not be attached."
+      "summary": "Attaching a Chat room failed because the channel used by its messages feature could not be attached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102002": {
       "identifier": "room_attach_failed_for_presence",
       "title": "Room attach failed for presence",
-      "summary": "Attaching a Chat room failed because its presence feature could not be attached."
+      "summary": "Attaching a Chat room failed because the channel used by its presence feature could not be attached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102003": {
       "identifier": "room_attach_failed_for_reactions",
       "title": "Room attach failed for reactions",
-      "summary": "Attaching a Chat room failed because its reactions feature could not be attached."
+      "summary": "Attaching a Chat room failed because the channel used by its room reactions feature could not be attached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102004": {
       "identifier": "room_attach_failed_for_occupancy",
       "title": "Room attach failed for occupancy",
-      "summary": "Attaching a Chat room failed because its occupancy feature could not be attached."
+      "summary": "Attaching a Chat room failed because the channel used by its occupancy feature could not be attached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102005": {
       "identifier": "room_attach_failed_for_typing",
       "title": "Room attach failed for typing",
-      "summary": "Attaching a Chat room failed because its typing feature could not be attached."
+      "summary": "Attaching a Chat room failed because the channel used by its typing indicators feature could not be attached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102050": {
       "identifier": "room_detach_failed_for_messages",
       "title": "Room detach failed for messages",
-      "summary": "Detaching a Chat room failed because its messages feature could not be detached."
+      "summary": "Detaching a Chat room failed because the channel used by its messages feature failed while being detached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102051": {
       "identifier": "room_detach_failed_for_presence",
       "title": "Room detach failed for presence",
-      "summary": "Detaching a Chat room failed because its presence feature could not be detached."
+      "summary": "Detaching a Chat room failed because the channel used by its presence feature failed while being detached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102052": {
       "identifier": "room_detach_failed_for_reactions",
       "title": "Room detach failed for reactions",
-      "summary": "Detaching a Chat room failed because its reactions feature could not be detached."
+      "summary": "Detaching a Chat room failed because the channel used by its room reactions feature failed while being detached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102053": {
       "identifier": "room_detach_failed_for_occupancy",
       "title": "Room detach failed for occupancy",
-      "summary": "Detaching a Chat room failed because its occupancy feature could not be detached."
+      "summary": "Detaching a Chat room failed because the channel used by its occupancy feature failed while being detached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102054": {
       "identifier": "room_detach_failed_for_typing",
       "title": "Room detach failed for typing",
-      "summary": "Detaching a Chat room failed because its typing feature could not be detached."
+      "summary": "Detaching a Chat room failed because the channel used by its typing indicators feature failed while being detached. Only early versions of the Ably Chat SDKs, which used a separate channel for each room feature, raise this error."
     },
     "102100": {
       "identifier": "room_continuity_not_guaranteed",
@@ -1220,7 +1220,7 @@
     "102101": {
       "identifier": "room_is_in_the_failed_state",
       "title": "Room is in the failed state",
-      "summary": "The operation could not be performed because the Chat room is in the failed state. A room enters this state when an earlier operation on it failed and could not recover."
+      "summary": "The operation could not be performed because the Chat room is in the failed state. A room enters this state after an unrecoverable error, such as an attempt to attach without the required permissions."
     },
     "102102": {
       "identifier": "room_is_being_released",
@@ -1230,12 +1230,12 @@
     "102103": {
       "identifier": "room_has_been_released",
       "title": "Room has been released",
-      "summary": "The operation could not be performed because the Chat room has already been released."
+      "summary": "The operation could not be performed because the Chat room has already been released, which makes that room instance permanently unusable."
     },
     "102104": {
       "identifier": "room_operation_failed_after_earlier_attempt",
       "title": "Room operation failed after earlier attempt",
-      "summary": "The operation failed because a preceding attempt to perform it had already failed."
+      "summary": "Releasing the Chat room failed because an earlier attempt to release it, still in progress when the release was requested, did not complete successfully."
     },
     "102105": {
       "identifier": "unknown_room_lifecycle_error",
@@ -1245,7 +1245,7 @@
     "102106": {
       "identifier": "room_released_before_operation_completed",
       "title": "Room released before operation completed",
-      "summary": "The operation could not complete because the Chat room was released while it was still in progress."
+      "summary": "The request to get the Chat room was abandoned because the room was released before the request completed. This happens when the room is released while the request is still waiting for an earlier release to finish."
     },
     "102107": {
       "identifier": "room_already_exists_with_different_options",
@@ -1255,7 +1255,7 @@
     "102108": {
       "identifier": "feature_not_enabled_in_room_options",
       "title": "Feature not enabled in room options",
-      "summary": "The operation required a feature that was not enabled when the Chat room was created. Features such as presence or typing indicators must be enabled in the room options to be used."
+      "summary": "The operation required a feature that was not enabled when the Chat room was created. Features such as presence events, occupancy events, or raw message reactions must be enabled in the room options to be used."
     },
     "102109": {
       "identifier": "history_requested_for_an_unsubscribed_listener",
@@ -1264,23 +1264,23 @@
     },
     "102110": {
       "identifier": "channel_serial_not_defined",
-      "title": "Channel serial not defined",
-      "summary": "A channel serial was expected but was not defined at the point it was needed."
+      "title": "Subscription point not available",
+      "summary": "The messages sent before a listener subscribed could not be retrieved, because the point in the room where the subscription began was not available even though the room was attached."
     },
     "102111": {
       "identifier": "channel_options_modified_after_request",
       "title": "Channel options modified after request",
-      "summary": "Channel options could not be changed because the underlying channel had already been requested."
+      "summary": "The options for the channel underlying a Chat room could not be changed because the channel had already been created. The SDK sets these options when the room is created, before its channel is used."
     },
     "102112": {
       "identifier": "room_is_in_an_invalid_state",
       "title": "Room is in an invalid state",
-      "summary": "The operation could not be performed because the Chat room was in a state that does not permit it."
+      "summary": "The operation could not be performed because the Chat room was in a state that does not permit it. Examples include attaching a released room, or using presence while the room is not attached."
     },
     "102113": {
       "identifier": "sequential_execution_could_not_be_enforced",
       "title": "Sequential execution could not be enforced",
-      "summary": "The operation failed because its sequential execution could not be enforced. Chat room lifecycle operations are expected to run one at a time, and that ordering could not be guaranteed."
+      "summary": "A typing event could not be sent because the SDK could not ensure it was processed in order with earlier typing operations. Calls that start and stop typing are processed one at a time."
     },
     "102200": {
       "identifier": "hook_used_outside_its_provider",
@@ -1300,47 +1300,47 @@
     "103000": {
       "identifier": "unable_to_publish_push_notification",
       "title": "Push notification internal error",
-      "summary": "The push notification was not delivered because of an unexpected error within the Ably platform during preparation, dispatch, or requeue. The cause is not related to the contents of the request or the device's registration."
+      "summary": "The push notification was not delivered because of an unexpected error within Ably while preparing, dispatching, or requeuing it. The cause is usually not related to the request or the device's registration."
     },
     "103001": {
       "identifier": "push_publish_retries_exhausted",
       "title": "Push notification retry limit reached",
-      "summary": "The push notification was not delivered because the configured retry limit was reached after repeated unsuccessful delivery attempts. The underlying failures are typically transient, such as provider outages, rate limits, or network errors."
+      "summary": "The push notification was not delivered because repeated delivery attempts failed until Ably's retry limit was reached. The underlying failures are typically transient, such as provider outages or network errors."
     },
     "103002": {
       "identifier": "push_direct_publish_no_recipient",
       "title": "Push notification recipient missing",
-      "summary": "The push notification was not delivered because the direct push request was submitted without a recipient device. Direct push targets a single device by ID and cannot be processed when no recipient is supplied."
+      "summary": "A directly published push notification was not delivered because it had no recipient when Ably came to deliver it. Publish requests without a recipient are rejected when made, so this indicates a problem within Ably."
     },
     "103003": {
       "identifier": "push_cannot_handle_body",
-      "title": "Push notification body invalid",
-      "summary": "The push notification was not delivered because its body could not be processed. This typically indicates a malformed or unsupported message structure in the publish request."
+      "title": "Push notification could not be requeued",
+      "summary": "The push notification was not delivered because Ably could not prepare it to be queued again while the app had many notifications in progress. The cause is within Ably rather than in the published notification."
     },
     "103004": {
       "identifier": "push_notification_rejected_by_provider",
       "title": "Push notification rejected by provider",
-      "summary": "The push notification was not delivered because the provider (APNs, FCM, or WebPush) rejected the request due to a problem with the payload or delivery parameters. Typical causes include an oversized payload, a disallowed topic, or an unsupported field."
+      "summary": "The push notification was not delivered because the provider (APNs, FCM, or Web Push) rejected the request due to a problem with the payload or delivery parameters. Typical causes include an oversized payload, a disallowed topic, or an unsupported field."
     },
     "103005": {
       "identifier": "push_device_token_invalid",
       "title": "Push device token invalid",
-      "summary": "The push notification was not delivered because the provider (APNs, FCM, or WebPush) rejected the device's push token as invalid for the configured application. The token may have been issued under different credentials or for a different application."
+      "summary": "The push notification was not delivered because the provider (APNs or FCM) rejected the device's push token as invalid for the configured application. The token may have been issued under different credentials or for a different application."
     },
     "103006": {
       "identifier": "push_transport_not_configured",
       "title": "Push transport not configured",
-      "summary": "The push notification was not delivered because the device's push notification provider (APNs, FCM, or WebPush) has no credentials configured on the application. No deliveries can be made through that provider until the credentials are present."
+      "summary": "The push notification was not delivered because the device's push notification provider (APNs, FCM, or Web Push) has no usable credentials configured on the application. No deliveries can be made through that provider until the credentials are present."
     },
     "103007": {
       "identifier": "push_notification_provider_unreachable",
       "title": "Push notification provider unreachable",
-      "summary": "The push notification was not delivered because the provider (APNs, FCM, or WebPush) could not be reached, returned a server error, or sent a response that could not be processed. The condition is usually transient."
+      "summary": "The push notification was not delivered because the provider (APNs, FCM, or Web Push) could not be reached, returned a server error, or sent a response that could not be processed. The condition is usually transient."
     },
     "103008": {
       "identifier": "push_transport_credentials_invalid",
       "title": "Push transport credentials invalid",
-      "summary": "A push notification could not be sent because the credentials configured for the target platform were rejected or had expired, such as an expired APNs certificate."
+      "summary": "A push notification could not be sent because the credentials configured for the provider were rejected or had expired, such as an expired APNs certificate or an FCM service account key that is no longer valid."
     },
     "103009": {
       "identifier": "push_not_enabled_for_cluster",
