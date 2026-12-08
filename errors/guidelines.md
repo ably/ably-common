@@ -133,8 +133,8 @@ Use the customer-facing terms from the internal [Dictionary of terms](https://ab
 | Connection state recovery | Stream resume | Plain "resume" is fine for resuming a connection — only "stream resume" is disallowed. |
 | Token authentication, Basic authentication | Key authentication | |
 | Inbound / Outbound webhook | Incoming / Outgoing webhook | |
-| Integration | Reactor, Firehose, Integration rule | "Rule" now refers to a namespace rule (a per-namespace setting), a different concept; don't call an integration a rule. |
-| Namespace, namespace settings | Channel rule(s) | A namespace groups channels sharing a name prefix; its settings (persistence, identified clients, TLS-only, and so on) are configured per namespace. Ably's docs lead with "namespace"; avoid the legacy compound "channel rule". An individual setting may still be called a "rule" where the dashboard names it one (e.g. the "Identified" rule). |
+| Integration | Reactor, Firehose, Integration rule | "Rule" now refers to a channel rule configured on the app's **Rules** page, a different concept; don't call an integration a rule. |
+| Rule | Namespace, namespace settings | Rules enforce settings (persistence, identified clients, TLS only, and so on) for the channels a match expression selects. The dashboard's **Rules** page and the [docs](https://ably.com/docs/channels#rules) use "rule" for each setting, named as the dashboard names it: the "Identified" rule, the "TLS only" rule. Refer to the channels a rule applies to as "the channels it matches" or "matching channels". "Namespace" is the legacy name for rules that match on the first segment of a channel name; use it only when that distinction matters, or when quoting a message that uses it. |
 | Ably error code | Error code | When referring to a code in this documentation, qualify it. |
 
 If you need a term that isn't covered here, check the dictionary before inventing one.

@@ -355,7 +355,7 @@
     "40163": {
       "identifier": "tls_connection_required",
       "title": "Operation requires a TLS connection",
-      "summary": "The channel the operation targets has a channel rule that requires TLS connections, and the connection or request that performed it did not use TLS."
+      "summary": "The channel the operation targets has the 'TLS only' rule enabled, which requires TLS connections, and the connection or request that performed it did not use TLS."
     },
     "40164": {
       "identifier": "token_revocation_not_enabled_for_api_key",
