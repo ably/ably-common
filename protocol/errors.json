@@ -487,6 +487,11 @@
       "title": "Message sequence mismatch",
       "summary": "An update, delete, append or patch was rejected because the sequence number it carried was not exactly one more than the message's current sequence number."
     },
+    "40902": {
+      "identifier": "message_id_in_use",
+      "title": "Message ID already in use",
+      "summary": "A publish was rejected because its ID had already been used on the channel by a different publish, which it could not be a retry of."
+    },
     "41001": {
       "identifier": "push_device_registration_expired",
       "title": "Push device registration expired",
