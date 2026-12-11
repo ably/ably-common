@@ -182,6 +182,11 @@
       "title": "Client ID too long",
       "summary": "A publish was rejected because the client ID of a message, presence message, object message or annotation exceeded the maximum permitted length. The client ID may have been set explicitly or inherited from the connection."
     },
+    "40038": {
+      "identifier": "message_patch_not_applied",
+      "title": "Message patch could not be applied",
+      "summary": "The Ably SDK could not apply a patch to a message, because the message was not the version that the patch was created against, for example because an earlier update to the message was missed."
+    },
     "40099": {
       "identifier": "reserved_for_testing",
       "title": "Reserved for testing",
