@@ -354,8 +354,8 @@
     },
     "40161": {
       "identifier": "identified_client_required",
-      "title": "Operation requires an identified client",
-      "summary": "The client had no established client ID, so an operation that requires one was refused."
+      "title": "Channel requires an identified client",
+      "summary": "An operation on a channel with the \"Identified\" rule enabled was refused because the client had no client ID."
     },
     "40162": {
       "identifier": "operation_requires_basic_authentication",
