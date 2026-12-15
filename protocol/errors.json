@@ -354,8 +354,8 @@
     },
     "40161": {
       "identifier": "identified_client_required",
-      "title": "Operation requires an identified client",
-      "summary": "The client had no established client ID, so an operation that requires one was refused."
+      "title": "Channel requires an identified client",
+      "summary": "An operation on a channel with the \"Identified\" rule enabled was refused because the client had no client ID."
     },
     "40162": {
       "identifier": "operation_requires_basic_authentication",
@@ -391,6 +391,11 @@
       "identifier": "sdk_version_not_mau_compatible",
       "title": "SDK version not compatible with MAU pricing",
       "summary": "A connection or request was refused because it came from a version of an Ably SDK that is not compatible with monthly active user (MAU) pricing, which the account uses."
+    },
+    "40169": {
+      "identifier": "mau_identified_client_required",
+      "title": "MAU pricing requires a client ID for end-user devices",
+      "summary": "A connection or request was refused because it had no client ID. Under monthly active user (MAU) pricing, which the account uses, every client on an end user's device must be identified."
     },
     "40170": {
       "identifier": "error_from_client_token_callback",
