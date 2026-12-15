@@ -392,6 +392,11 @@
       "title": "SDK version not compatible with MAU pricing",
       "summary": "A connection or request was refused because it came from a version of an Ably SDK that is not compatible with monthly active user (MAU) pricing, which the account uses."
     },
+    "40169": {
+      "identifier": "mau_identified_client_required",
+      "title": "MAU pricing requires a client ID for end-user devices",
+      "summary": "A connection or request was refused because it had no client ID. Under monthly active user (MAU) pricing, which the account uses, every client on an end user's device must be identified."
+    },
     "40170": {
       "identifier": "error_from_client_token_callback",
       "title": "Token callback failed",
