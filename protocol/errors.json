@@ -1428,9 +1428,9 @@
       "summary": "An AI Transport pipe stopped before reaching the end of its source. The source threw, an event could not be encoded, Ably rejected a write, or a streamed message could not be repaired."
     },
     "104009": {
-      "identifier": "message_decode_failed",
-      "title": "Message decode failed",
-      "summary": "An AI Transport codec threw while decoding a message that arrived on the channel. The message is still delivered without a decoded event, and decoding continues with later messages."
+      "identifier": "message_read_failed",
+      "title": "Message read failed",
+      "summary": "An AI Transport event reader could not read a message that arrived on the channel. The message's data was not one of the adapter's events, or a patch did not apply to the message it changes."
     },
     "104010": {
       "identifier": "adopted_run_start_not_observed",
