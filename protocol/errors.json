@@ -187,6 +187,11 @@
       "title": "Message patch could not be applied",
       "summary": "The Ably SDK could not apply a patch to a message, because the message was not the version that the patch was created against, for example because an earlier update to the message was missed."
     },
+    "40039": {
+      "identifier": "invalid_message_patch",
+      "title": "Invalid message patch",
+      "summary": "A message patch was rejected because one of its operations was not valid, for example because it was missing required data, had data or an encoding that is not permitted, or was of an unknown type."
+    },
     "40099": {
       "identifier": "reserved_for_testing",
       "title": "Reserved for testing",
